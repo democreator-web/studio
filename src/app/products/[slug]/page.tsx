@@ -6,14 +6,11 @@ import { notFound } from 'next/navigation';
 import { getProductBySlug } from '@/lib/products';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
-import { useCart } from '@/hooks/use-cart';
 import { cn } from '@/lib/utils';
-import { useToast } from '@/hooks/use-toast';
+import { Reviews } from '@/components/products/Reviews';
 
 export default function ProductPage({ params }: { params: { slug: string } }) {
   const product = getProductBySlug(params.slug);
-  const { addToCart } = useCart();
-  const { toast } = useToast();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   if (!product) {
@@ -23,11 +20,10 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const productImages = product.images.map(id => placeholderImages.find(p => p.id === id)).filter(Boolean);
   const selectedImage = productImages[selectedImageIndex];
 
-  const handleAddToCart = () => {
-    addToCart(product);
-    // As per guidelines, toast is for errors only.
-    // A more advanced implementation might show a temporary message in the button itself.
-    // For now, the cart icon updating is the primary feedback.
+  const handleOrderNow = () => {
+    const message = `Hello, I'm interested in ordering the product: ${product.name} (${product.id})`;
+    const whatsappUrl = `https://wa.me/923467693437?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (
@@ -80,11 +76,14 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
 
           <div className="mt-8">
-            <Button size="lg" className="w-full sm:w-auto" onClick={handleAddToCart}>
-              Add to Cart
+            <Button size="lg" className="w-full sm:w-auto" onClick={handleOrderNow}>
+              Order Now via WhatsApp
             </Button>
           </div>
         </div>
+      </div>
+      <div className="mt-16">
+        <Reviews productId={product.id} />
       </div>
     </div>
   );
