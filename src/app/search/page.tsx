@@ -12,7 +12,8 @@ export default function SearchPage({
   const filteredProducts = allProducts.filter(product => 
     product.name.toLowerCase().includes(query.toLowerCase()) ||
     product.description.toLowerCase().includes(query.toLowerCase()) ||
-    product.category.toLowerCase().includes(query.toLowerCase())
+    product.category.toLowerCase().includes(query.toLowerCase()) ||
+    product.id.toLowerCase().includes(query.toLowerCase())
   );
 
   return (

@@ -35,6 +35,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="p-4">
             <h3 className="font-medium truncate">{product.name}</h3>
             <p className="text-sm text-muted-foreground">{product.category}</p>
+            <p className="text-xs text-muted-foreground mt-1">Code: {product.id}</p>
             <p className="mt-2 font-semibold text-primary">PKR {product.price.toLocaleString()}</p>
           </div>
         </CardContent>

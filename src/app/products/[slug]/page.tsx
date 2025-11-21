@@ -22,7 +22,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   const selectedImage = productImages[selectedImageIndex];
 
   const handleOrderNow = () => {
-    const message = `Hello, I'm interested in ordering the product: ${product.name} (${product.id})`;
+    const message = `Hello, I'm interested in ordering the following product:\n\nTitle: ${product.name}\nCode: ${product.id}\nPrice: PKR ${product.price.toLocaleString()}`;
     const whatsappUrl = `https://wa.me/923467693437?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -72,6 +72,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
         <div className="flex flex-col">
           <p className="text-sm font-medium text-primary">{product.category}</p>
           <h1 className="text-3xl md:text-4xl font-headline font-bold mt-1">{product.name}</h1>
+          <p className="text-sm text-muted-foreground mt-2">Code: {product.id}</p>
           <p className="text-3xl font-bold text-primary mt-4">PKR {product.price.toLocaleString()}</p>
           
           <div className="mt-6 prose prose-lg max-w-none text-foreground/80">
