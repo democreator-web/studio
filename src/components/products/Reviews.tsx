@@ -44,7 +44,7 @@ type Review = {
   timestamp: {
     seconds: number;
     nanoseconds: number;
-  };
+  } | null;
 };
 
 export function Reviews({ productId }: { productId: string }) {
@@ -182,12 +182,14 @@ export function Reviews({ productId }: { productId: string }) {
                     />
                   ))}
                 </div>
-                <p className="ml-4 text-sm text-muted-foreground">
-                  {formatDistanceToNow(
-                    new Date(review.timestamp.seconds * 1000),
-                    { addSuffix: true }
-                  )}
-                </p>
+                {review.timestamp && (
+                  <p className="ml-4 text-sm text-muted-foreground">
+                    {formatDistanceToNow(
+                      new Date(review.timestamp.seconds * 1000),
+                      { addSuffix: true }
+                    )}
+                  </p>
+                )}
               </div>
               <p className="text-foreground/90">{review.comment}</p>
             </div>
