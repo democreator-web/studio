@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import React, { useState } from 'react';
+import { CartIcon } from '../cart/CartIcon';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -45,6 +46,7 @@ export function Header() {
           <div className="hidden sm:block">
             <SearchForm />
           </div>
+          
           <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
