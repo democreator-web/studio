@@ -36,8 +36,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               <Image
                 src={selectedImage.imageUrl}
                 alt={product.name}
-                width={selectedImage.width}
-                height={selectedImage.height}
+                fill
                 className="object-cover w-full h-full"
                 sizes="(max-width: 768px) 100vw, 50vw"
                 data-ai-hint={selectedImage.imageHint}
@@ -58,8 +57,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                   <Image
                     src={img.imageUrl}
                     alt={`${product.name} thumbnail ${index + 1}`}
-                    width={img.width}
-                    height={img.height}
+                    fill
                     className="object-cover w-full h-full"
                     data-ai-hint={img.imageHint}
                   />
