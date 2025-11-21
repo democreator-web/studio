@@ -27,61 +27,61 @@
     {
       "id": "bracelet-2b",
       "description": "A person tying a leather wrap bracelet on their arm.",
-      "imageUrl": "https://images.unsplash.com/photo-1762331234987-f76a2a12ce73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3cmlzdCUyMGFjY2Vzc29yeXxlbnwwfHx8fDE3NjM3MzQ2NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1762331234987-f76a2a12ce73?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3cmlzdCUyMGFjY2Vzc29yeXxlbnwwfHx8fDE3NjM3MzQ2NDJ8MA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "wrist accessory"
     },
     {
       "id": "bracelet-3a",
       "description": "Colorful beaded bracelet with various stones.",
-      "imageUrl": "https://images.unsplash.com/photo-1519431458145-1ca3d5ccd68e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWFkZWQlMjBicmFjZWxldHxlbnwwfHx8fDE3NjM3MzQ2NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1519431458145-1ca3d5ccd68e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiZWFkZWQlMjBicmFjZWxldHxlbnwwfHx8fDE3NjM3MzQ2NDJ8MA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "beaded bracelet"
     },
     {
       "id": "watch-1a",
-      "description": "A classic gold watch with a white face.",
-      "imageUrl": "https://images.unsplash.com/photo-1541778480-fc1752bbc2a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb2xkJTIwd2F0Y2h8ZW58MHx8fHwxNzYzNzE2Njk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "gold watch"
+      "description": "A stylish women's watch with a pink leather strap.",
+      "imageUrl": "https://images.unsplash.com/photo-1609597349277-e67451a31a93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwaW5rJTIwd2F0Y2h8ZW58MHx8fHwxNzYzODM4MTE5fDA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "pink watch"
     },
     {
       "id": "watch-1b",
-      "description": "A man wearing a classic gold watch.",
-      "imageUrl": "https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsdXh1cnklMjB3YXRjaHxlbnwwfHx8fDE3NjM2MjEyNTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "luxury watch"
+      "description": "A young woman checks her elegant, feminine watch.",
+      "imageUrl": "https://images.unsplash.com/photo-1587768541893-86a074052342?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGNoZWNraW5nJTIwd2F0Y2h8ZW58MHx8fHwxNzYzODM4MTYyfDA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman watch"
     },
     {
       "id": "watch-2a",
-      "description": "A modern minimalist watch with a black face and no numbers.",
-      "imageUrl": "https://images.unsplash.com/photo-1611541120102-a91162413dd4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtaW5pbWFsaXN0JTIwd2F0Y2h8ZW58MHx8fHwxNzYzNjUzMDU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "minimalist watch"
+      "description": "A pretty and minimalist girls' watch with a pastel strap.",
+      "imageUrl": "https://images.unsplash.com/photo-1594579383236-49a1236a233dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcmV0dHklMjB3YXRjaHxlbnwwfHx8fDE3NjM4MzgyNDB8MA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "pretty watch"
     },
     {
       "id": "watch-3a",
-      "description": "A sporty chronograph watch with multiple dials.",
-      "imageUrl": "https://images.unsplash.com/photo-1617617877206-bcdb7990ef2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaHJvbm9ncmFwaCUyMHdhdGNofGVufDB8fHx8MTc2MzczNDY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "chronograph watch"
+      "description": "A fun and colorful digital watch for kids.",
+      "imageUrl": "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb2xvcmZ1bCUyMHdhdGNofGVufDB8fHx8MTc2MzgzODMxNnww&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "colorful watch"
     },
     {
       "id": "necklace-1a",
       "description": "An elegant pearl strand necklace on a mannequin.",
-      "imageUrl": "https://images.unsplash.com/photo-1586880825830-efb7c7549b77?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZWFybCUyMG5lY2tsYWNlfGVufDB8fHx8MTc2MzcyNzI0MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1586880825830-efb7c7549b77?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZWFybCUyMG5lY2tsYWNlfGVufDB8fHx8MTc2MzcyNzI0MHww&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "pearl necklace"
     },
     {
       "id": "necklace-2a",
       "description": "A close-up of a diamond solitaire pendant.",
-      "imageUrl": "https://images.unsplash.com/photo-1735480166632-38176b26f212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaWFtb25kJTIwcGVuZGFudHxlbnwwfHx8fDE3NjM3MzQ2NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1735480166632-38176b26f212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaWFtb25kJTIwcGVuZGFudHxlbnwwfHx8fDE3NjM3MzQ2NDJ8MA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "diamond pendant"
     },
     {
       "id": "necklace-2b",
       "description": "A woman's neckline with a diamond solitaire pendant.",
-      "imageUrl": "https://images.unsplash.com/photo-1643236027686-399d6ebbbae0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlbGVnYW50JTIwbmVja2xhY2V8ZW58MHx8fHwxNzYzNzM0NjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1643236027686-399d6ebbbae0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlbGVnYW50JTIwbmVja2xhY2V8ZW58MHx8fHwxNzYzNzM0NjQyfDA&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "elegant necklace"
     },
     {
       "id": "necklace-3a",
       "description": "Layered gold chain necklaces on a white background.",
-      "imageUrl": "https://images.unsplash.com/photo-1669462411069-1c3a1e7fcadf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnb2xkJTIwY2hhaW5zfGVufDB8fHx8MTc2MzczNDY0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1669462411069-1c3a1e7fcadf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnb2xkJTIwY2hhaW5zfGVufDB8fHx8MTc2MzczNDY0Mnww&ixlib.rb-4.1.0&q=80&w=1080",
       "imageHint": "gold chains"
     }
   ]
