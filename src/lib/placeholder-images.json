@@ -4,13 +4,17 @@
       "id": "hero",
       "description": "A woman wearing elegant jewelry, with a soft, out-of-focus background.",
       "imageUrl": "https://images.unsplash.com/photo-1684439673104-f5d22791c71a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlbGVnYW50JTIwamV3ZWxyeXxlbnwwfHx8fDE3NjM3MzQ2NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "elegant jewelry"
+      "imageHint": "elegant jewelry",
+      "width": 1080,
+      "height": 720
     },
     {
       "id": "watch-red-beaded-1",
       "description": "A close-up of a stylish watch with a red and black beaded bracelet strap, held in a person's hands.",
       "imageUrl": "https://storage.googleapis.com/aai-web-samples/watch-red-beaded-bracelet.png",
-      "imageHint": "beaded watch"
+      "imageHint": "beaded watch",
+      "width": 1024,
+      "height": 1024
     }
   ]
 }
