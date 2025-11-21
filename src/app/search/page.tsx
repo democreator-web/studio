@@ -1,0 +1,36 @@
+import { ProductGrid } from '@/components/products/ProductGrid';
+import { getAllProducts } from '@/lib/products';
+
+export default function SearchPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
+  const query = searchParams?.query as string || '';
+  const allProducts = getAllProducts();
+  
+  const filteredProducts = allProducts.filter(product => 
+    product.name.toLowerCase().includes(query.toLowerCase()) ||
+    product.description.toLowerCase().includes(query.toLowerCase()) ||
+    product.category.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="mb-8">
+        <h1 className="text-3xl md:text-4xl font-headline font-bold">Search Results</h1>
+        {query ? (
+          <p className="text-lg text-muted-foreground mt-2">
+            {filteredProducts.length} results for <span className="font-semibold text-foreground">"{query}"</span>
+          </p>
+        ) : (
+          <p className="text-lg text-muted-foreground mt-2">
+            Please enter a search term to see results.
+          </p>
+        )}
+      </div>
+      
+      {query ? <ProductGrid products={filteredProducts} /> : null}
+    </div>
+  );
+}
