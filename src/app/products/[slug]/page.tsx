@@ -70,7 +70,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
         <div className="flex flex-col">
           <p className="text-sm font-medium text-primary">{product.category}</p>
           <h1 className="text-3xl md:text-4xl font-headline font-bold mt-1">{product.name}</h1>
-          <p className="text-3xl font-bold text-primary mt-4">${product.price.toFixed(2)}</p>
+          <p className="text-3xl font-bold text-primary mt-4">PKR {product.price.toLocaleString()}</p>
           
           <div className="mt-6 prose prose-lg max-w-none text-foreground/80">
             <p>{product.description}</p>
