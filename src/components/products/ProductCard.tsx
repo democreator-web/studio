@@ -20,7 +20,8 @@ export function ProductCard({ product }: ProductCardProps) {
                 <Image
                 src={image.imageUrl}
                 alt={product.name}
-                fill
+                width={image.width}
+                height={image.height}
                 className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
                 sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                 data-ai-hint={image.imageHint}
