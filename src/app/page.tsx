@@ -1,59 +1,81 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { ProductGrid } from '@/components/products/ProductGrid';
-import { placeholderImages } from '@/lib/placeholder-images';
-import type { Product } from '@/lib/types';
-import { productsToSeed } from '@/lib/seed-data';
-import { useState, useEffect } from 'react';
+import { Card, CardContent } from "@/components/ui/card"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import Autoplay from "embla-carousel-autoplay"
 
+const carouselImages = [
+  {
+    src: "https://images.unsplash.com/photo-1611652022417-a551155e9c1e?w=1200&q=80",
+    alt: "A beautiful bracelet on a wrist.",
+    hint: "elegant bracelet"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80",
+    alt: "A stylish watch on a wrist.",
+    hint: "stylish watch"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1200&q=80",
+    alt: "A delicate necklace on a person's neck.",
+    hint: "delicate necklace"
+  }
+];
 
 export default function Home() {
-  const heroImage = placeholderImages.find(p => p.id === 'hero');
-  const [allProducts, setAllProducts] = useState<Product[] | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    setAllProducts(productsToSeed);
-    setIsLoading(false);
-  }, []);
-
-
   return (
     <div className="flex flex-col">
-      <section className="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center text-center">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover"
-            priority
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="relative z-10 max-w-2xl px-4 text-white">
-          <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-shadow-lg">
-            Elegance Redefined
-          </h1>
-          <p className="mt-4 text-lg md:text-xl font-body">
-            Discover our exclusive collection of handcrafted jewelry.
-          </p>
-          <Button asChild size="lg" className="mt-8 font-bold">
-            <Link href="/#products">Shop Now</Link>
-          </Button>
+       <section className="w-full py-4 md:py-8">
+        <div className="container mx-auto px-4">
+          <Carousel
+            className="w-full"
+            plugins={[
+              Autoplay({
+                delay: 4000,
+                stopOnInteraction: true,
+              }),
+            ]}
+          >
+            <CarouselContent>
+              {carouselImages.map((image, index) => (
+                <CarouselItem key={index}>
+                  <div className="p-1">
+                    <Card>
+                      <CardContent className="relative flex aspect-[16/7] items-center justify-center p-0 overflow-hidden rounded-lg">
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          fill
+                          className="object-cover"
+                          priority={index === 0}
+                          data-ai-hint={image.hint}
+                        />
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 hidden sm:flex" />
+            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 hidden sm:flex" />
+          </Carousel>
         </div>
       </section>
 
       <section id="products" className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
-            All Products
+            Our Products
           </h2>
-          {isLoading && <p className="text-center">Loading products...</p>}
-          {allProducts && <ProductGrid products={allProducts} />}
+          <div className="text-center py-16">
+            <p className="text-lg text-muted-foreground">New collection coming soon!</p>
+          </div>
         </div>
       </section>
     </div>
