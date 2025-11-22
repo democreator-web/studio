@@ -4,15 +4,24 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { placeholderImages } from '@/lib/placeholder-images';
-import { productsToSeed } from '@/lib/seed-data';
 import type { Product } from '@/lib/types';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
 
 export default function Home() {
   const heroImage = placeholderImages.find(p => p.id === 'hero');
+  const firestore = useFirestore();
   
-  // Reverted to use static data to ensure products are visible.
-  const featuredProducts = productsToSeed.filter(p => p.featured);
-  const isLoading = false; // Data is now static, so not loading.
+  const featuredProductsQuery = useMemoFirebase(
+    () => 
+      firestore 
+        ? query(collection(firestore, 'products'), where('featured', '==', true)) 
+        : null,
+    [firestore]
+  );
+  
+  const { data: featuredProducts, isLoading } = useCollection<Product>(featuredProductsQuery);
+
 
   return (
     <div className="flex flex-col">
