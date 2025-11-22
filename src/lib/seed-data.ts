@@ -10,9 +10,9 @@ export const productsToSeed: Product[] = [
     category: 'Watches',
     price: 1200,
     images: [
-      'https://storage.googleapis.com/aai-web-samples/watch-red-beaded-bracelet.png',
-      'https://i.ibb.co/wMmFw32/Screenshot-2024-07-22-162002.png',
-      'https://i.ibb.co/6y4K0x1/d-o-com-au-T-k-Im-G-LcU-unsplash.jpg'
+      'https://images.unsplash.com/photo-1594576722539-a71956a23cb7?w=800',
+      'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800',
+      'https://images.unsplash.com/photo-1548883526-5abc24a161d5?w=800'
     ],
     featured: true,
   },
