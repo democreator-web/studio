@@ -11,9 +11,11 @@ export const productsToSeed: Product[] = [
     category: 'Watches',
     price: 1200,
     images: [
-      'https://i.ibb.co/wMmFw32/Screenshot-2024-07-22-162002.png',
-      'https://images.unsplash.com/photo-1614285459349-47a61483c480?w=800',
-      'https://images.unsplash.com/photo-1609598042998-11a575a6c382?w=800'
+      'https://i.ibb.co/bJCgjq1/1763690595660.jpg',
+      'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800',
+      'https://images.unsplash.com/photo-1542496658-60b6a5a239c3?w=800',
+      'https://images.unsplash.com/photo-1609598042998-11a575a6c382?w=800',
+      'https://images.unsplash.com/photo-1614285459349-47a61483c480?w=800'
     ],
     featured: false,
   },
