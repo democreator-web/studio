@@ -10,9 +10,9 @@ export const productsToSeed: Product[] = [
     category: 'Watches',
     price: 1200,
     images: [
-      'https://images.unsplash.com/photo-1614285459349-47a61483c480?w=800',
-      'https://images.unsplash.com/photo-1618260216995-d29a4f4886c3?w=800',
       'https://images.unsplash.com/photo-1580862410459-57e3c3f4a01c?w=800',
+      'https://images.unsplash.com/photo-1618260216995-d29a4f4886c3?w=800',
+      'https://images.unsplash.com/photo-1614285459349-47a61483c480?w=800',
     ],
     featured: true,
   },
