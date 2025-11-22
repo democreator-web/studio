@@ -19,23 +19,6 @@ export const productsToSeed: Product[] = [
     featured: false,
   },
   {
-    id: '100102brc',
-    name: 'White Bracelet with Pink Butterfly Charm',
-    slug: 'white-bracelet-pink-butterfly-charm',
-    description:
-      'A delicate and charming accessory for any occasion. This bracelet features a lovely silver chain adorned with clean white beads and a beautiful pink butterfly charm that adds a whimsical touch. It is lightweight and comfortable to wear. Please note, delivery charges are PKR 200.',
-    category: 'Bracelets',
-    price: 250,
-    images: [
-      'https://images.unsplash.com/photo-1611183180535-4395637a7267?w=800',
-      'https://images.unsplash.com/photo-1611183180479-7d8b58455a4e?w=800',
-      'https://images.unsplash.com/photo-1588806907722-b501a45b1d4a?w=800',
-      'https://images.unsplash.com/photo-1631776530917-1a82e75e7a9b?w=800',
-      'https://images.unsplash.com/photo-1593022513476-c56a06a64359?w=800'
-    ],
-    featured: true,
-  },
-  {
     id: '100202brc',
     name: 'White Beads Bracelet with Teddy Bear Charm',
     slug: 'white-beads-bracelet-with-teddy-bear-charm',
