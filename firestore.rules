@@ -1,36 +1,30 @@
 /**
- * # Firestore Security Rules
+ * Core Philosophy:
+ * This ruleset establishes a public-read model for a product catalog. The primary goal is to allow any visitor,
+ * authenticated or not, to view and list all products. To maintain data integrity and security, all write
+ * operations (creating, updating, or deleting products) are disabled by default. An administrator or a defined
+ * content manager would manage the product data, likely through the Firebase Console or a secured backend,
+ * but client-side writes are explicitly forbidden until a proper admin role system is implemented.
  *
- * ## Core Philosophy
- * This ruleset establishes a "Public Read, Restricted Write" security model.
- * The primary goal is to make the product catalog publicly viewable by all users,
- * including anonymous visitors, while preventing any unauthorized modifications.
- * Currently, all write operations (create, update, delete) are disabled by default
- * because the data model lacks a clear ownership field to attribute products
- * to a specific administrator or creator.
+ * Data Structure:
+ * The data is organized in a single, top-level collection named `products`. Each document within this
+ * collection represents a single product and is identified by a unique `productId`. This flat structure
+ * simplifies queries and is ideal for a public-facing catalog.
  *
- * ## Data Structure
- * The data is organized into a single, top-level collection:
- * - /products/{productId}: Contains all public product information.
+ * Key Security Decisions:
+ * - Public Read Access: The `products` collection is fully public for read operations (`get`, `list`) to ensure
+ *   the e-commerce site can display the catalog to all visitors.
+ * - Writes Disabled: All write operations (`create`, `update`, `delete`) are disabled (`if false`). This is a
+ *   critical security measure to prevent any user from modifying the product catalog. To enable writes,
+ *   an authentication and authorization system (e.g., admin user roles) must be implemented.
+ * - No User-Specific Data: There are no user-specific collections or rules, as the current data model does not
+ *   involve user accounts owning or interacting with data directly.
  *
- * ## Key Security Decisions
- * - Public Read Access: All documents in the `/products` collection are world-readable
- *   to allow the public-facing website to display the product catalog.
- * - Writes Disabled by Default: All write operations are explicitly denied (`if false`).
- *   This is a critical security measure to prevent data tampering until a proper
- *   admin or ownership system is implemented.
- * - No User-Specific Data: There are no user-specific collections or documents,
- *   simplifying the ruleset significantly.
+ * Denormalization for Authorization:
+ * Not applicable in this ruleset, as there are no complex authorization checks requiring denormalized data.
  *
- * ## Denormalization for Authorization
- * To enable secure writes in the future, the `Product` documents must be
- * updated to include a denormalized ownership field, such as `creatorId` or `adminId`.
- * This will allow the rules to grant write permissions only to the user who created
- * the product or to a designated administrator, avoiding complex and slow lookups.
- *
- * ## Structural Segregation
- * This principle is not applicable as there is no distinction between private (e.g., draft)
- * and public product data. All products reside in a single public collection.
+ * Structural Segregation:
+ * Not applicable, as all data within the defined structure is intended for public consumption.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -38,28 +32,27 @@ service cloud.firestore {
 
     /**
      * @description
-     * Manages public access to the product catalog. Anyone can view products,
-     * but all modifications are currently disabled pending schema updates.
+     * Allows public read access to all products. Critically, this rule disables all write
+     * operations to prevent unauthorized modification of the product catalog. To enable
+     * content management, an admin role or specific user ID check must be added.
      * @path
      * /products/{productId}
      * @allow
-     * A non-authenticated user retrieving a product document: (get) /products/bracelet-xyz
+     * Any unauthenticated user viewing a product's details: `(get)` on `/products/classic-watch`.
      * @deny
-     * An authenticated user trying to create a new product: (create) /products/new-watch. This is denied because an ownership field is missing in the data model.
+     * Any authenticated user attempting to add a new product: `(create)` on `/products/new-bracelet`.
      * @principle
-     * Implements a 'Public Read, Restricted Write' model. Writes are disabled until an ownership field (e.g., 'creatorId') is added to the 'Product' entity to securely authorize modifications.
+     * Public read-access for catalogs. Disables all writes by default when no admin or
+     * ownership model is defined to prevent unauthorized data modification.
      */
     match /products/{productId} {
-      // Allow anyone, including non-authenticated users, to read product data.
       allow get: if true;
       allow list: if true;
-
-      // CRITICAL: Cannot implement owner-only writes. The 'Product' entity is missing an 'ownerId' or 'creatorId' field.
-      // Deny all write operations until the schema is updated to include an ownership field
-      // for authorizing who can create, update, or delete products.
-      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field (e.g., request.resource.data.creatorId == request.auth.uid).
-      allow update: if false; // TODO: Add owner validation (e.g., resource.data.creatorId == request.auth.uid).
-      allow delete: if false; // TODO: Add owner validation (e.g., resource.data.creatorId == request.auth.uid).
+      // CRITICAL: Writes are disabled. To enable, you must implement an admin role check.
+      // For example: `allow create: if get(/databases/$(database)/documents/admins/$(request.auth.uid)).exists;`
+      allow create: if false; // TODO: Implement an admin role or other authorization check to allow writes.
+      allow update: if false; // TODO: Implement an admin role or other authorization check to allow writes.
+      allow delete: if false; // TODO: Implement an admin role or other authorization check to allow writes.
     }
   }
 }

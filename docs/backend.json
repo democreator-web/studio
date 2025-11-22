@@ -4,7 +4,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a product available for sale on Creation Vista.",
+      "description": "Represents a product available for sale.",
       "properties": {
         "id": {
           "type": "string",
@@ -20,14 +20,8 @@
         },
         "imageUrl": {
           "type": "string",
-          "description": "URL of the product image."
-        },
-        "additionalImageUrls": {
-          "type": "array",
-          "description": "URLs of additional product images.",
-          "items": {
-            "type": "string"
-          }
+          "description": "URL of the product's image.",
+          "format": "uri"
         },
         "price": {
           "type": "number",
@@ -36,6 +30,13 @@
         "category": {
           "type": "string",
           "description": "Category of the product (e.g., bracelet, watch, necklace)."
+        },
+        "additionalImages": {
+          "type": "array",
+          "description": "Array of URLs of additional images for the product.",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -63,16 +64,16 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores product information for Creation Vista. Each document represents a single product.",
+          "description": "Stores product information, including name, description, image URL, price, category and addition images. The 'productId' is a unique identifier for each product.",
           "params": [
             {
               "name": "productId",
-              "description": "The unique identifier for the product."
+              "description": "Unique identifier for the product."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to support Creation Vista's product catalog. A single `products` collection stores all product information. This approach simplifies data retrieval and management, which is appropriate, since the application requirements are fairly simple. The structure enables straightforward queries for listing products by category and displaying individual product details.\n\nThis structure inherently supports the QAP principle that 'Rules are not Filters,' as all products are stored in a single, homogenous collection with identical security requirements. There are no custom claims or complex role-based access controls. Thus, the recommended data structure facilitates simple and secure list operations. Authorization Independence is not a major concern in this scenario since access control requirements are not specified."
+    "reasoning": "The Firestore structure is designed to host product information for the Creation Vista e-commerce website. It focuses on simplicity and scalability. All products are stored in a single `products` collection at the root level. This flat structure is chosen for ease of querying and management. The structure enables secure list operations as there is no reliance on complex authorization rules. There is no user specific data or user based authorization requirements according to your prompt."
   }
 }
