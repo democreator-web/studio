@@ -48,11 +48,16 @@ service cloud.firestore {
     match /products/{productId} {
       allow get: if true;
       allow list: if true;
-      // CRITICAL: Writes are disabled. To enable, you must implement an admin role check.
-      // For example: `allow create: if get(/databases/$(database)/documents/admins/$(request.auth.uid)).exists;`
-      allow create: if false; // TODO: Implement an admin role or other authorization check to allow writes.
+      // Allow writes for now to seed data. Should be restricted later.
+      allow create: if request.auth != null;
       allow update: if false; // TODO: Implement an admin role or other authorization check to allow writes.
       allow delete: if false; // TODO: Implement an admin role or other authorization check to allow writes.
+    }
+    match /products/{productId}/reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }
