@@ -34,19 +34,4 @@ export const productsToSeed: Product[] = [
     ],
     featured: true,
   },
-    {
-    id: '100103nkl',
-    name: 'Elegant Pearl Drop Necklace',
-    slug: 'elegant-pearl-drop-necklace',
-    description:
-      'This classic necklace features a luminous pearl suspended from a delicate silver chain. A timeless piece that adds a touch of sophistication and grace to both casual and formal attire. The perfect accessory for any jewelry collection.',
-    category: 'Necklaces',
-    price: 950,
-    images: [
-      'https://images.unsplash.com/photo-1599335616324-1c6d33a9133a?w=800',
-      'https://images.unsplash.com/photo-1588444968576-f84265112521?w=800',
-      'https://images.unsplash.com/photo-1617038220359-cda297a1a995?w=800'
-    ],
-    featured: false,
-  },
 ];
