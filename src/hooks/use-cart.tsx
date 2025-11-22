@@ -4,6 +4,8 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import type { CartItem, Product } from '@/lib/types';
 import { usePathname, useSearchParams } from 'next/navigation';
 
+const DELIVERY_CHARGE = 150;
+
 interface CartContextType {
   cartItems: CartItem[];
   addToCart: (product: Product, quantity?: number) => void;
@@ -11,6 +13,8 @@ interface CartContextType {
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   cartCount: number;
+  subtotal: number;
+  deliveryCharge: number;
   totalPrice: number;
   isOfferActive: boolean;
   setOfferActive: (isActive: boolean) => void;
@@ -101,10 +105,14 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
 
-  const totalPrice = cartItems.reduce((total, item) => total + item.product.price * item.quantity, 0);
+  const subtotal = cartItems.reduce((total, item) => total + item.product.price * item.quantity, 0);
+  
+  const deliveryCharge = cartItems.length > 0 ? DELIVERY_CHARGE : 0;
+
+  const totalPrice = subtotal + deliveryCharge;
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, totalPrice, isOfferActive, setOfferActive }}>
+    <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, subtotal, deliveryCharge, totalPrice, isOfferActive, setOfferActive }}>
       {children}
     </CartContext.Provider>
   );

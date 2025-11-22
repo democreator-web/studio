@@ -14,9 +14,10 @@ import {
 import { useCart } from '@/hooks/use-cart';
 import { ScrollArea } from '../ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '../ui/separator';
 
 export function CartSheet() {
-  const { cartItems, updateQuantity, removeFromCart, totalPrice, clearCart, cartCount, isOfferActive } = useCart();
+  const { cartItems, updateQuantity, removeFromCart, subtotal, deliveryCharge, totalPrice, clearCart, cartCount, isOfferActive } = useCart();
   const { toast } = useToast();
 
   const handleCheckout = () => {
@@ -33,7 +34,7 @@ export function CartSheet() {
       `- ${item.product.name} (Code: ${item.product.id}) x ${item.quantity}`
     ).join('\n');
 
-    const message = `Hello, I'm interested in ordering the following products:\n\n${productsList}\n\nTotal Price: PKR ${totalPrice.toLocaleString()}`;
+    const message = `Hello, I'm interested in ordering the following products:\n\n${productsList}\n\nSubtotal: PKR ${subtotal.toLocaleString()}\nDelivery: PKR ${deliveryCharge.toLocaleString()}\nTotal: PKR ${totalPrice.toLocaleString()}`;
     const whatsappUrl = `https://wa.me/923467693437?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -92,8 +93,19 @@ export function CartSheet() {
           </ScrollArea>
           <SheetFooter className="mt-auto pt-6 border-t">
             <div className="w-full space-y-4">
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Subtotal</span>
+                    <span>PKR {subtotal.toLocaleString()}</span>
+                  </div>
+                   <div className="flex justify-between">
+                    <span>Delivery</span>
+                    <span>PKR {deliveryCharge.toLocaleString()}</span>
+                  </div>
+                </div>
+                <Separator />
                 <div className="flex justify-between font-semibold text-lg">
-                    <span>Total</span>
+                    <span>Grand Total</span>
                     <span>PKR {totalPrice.toLocaleString()}</span>
                 </div>
                 <Button className="w-full" size="lg" onClick={handleCheckout}>
