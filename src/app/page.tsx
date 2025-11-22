@@ -9,18 +9,20 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import Autoplay from "embla-carousel-autoplay"
+import { productsToSeed } from '@/lib/seed-data';
+import { ProductGrid } from '@/components/products/ProductGrid';
 
 const carouselImages = [
-  {
-    src: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80",
-    alt: "A stylish watch on a wrist.",
-    hint: "stylish watch"
-  },
-  {
-    src: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1200&q=80",
-    alt: "A delicate necklace on a person's neck.",
-    hint: "delicate necklace"
-  }
+    {
+      src: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1200&q=80",
+      alt: "A delicate necklace on a person's neck.",
+      hint: "delicate necklace"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80",
+      alt: "A stylish watch on a wrist.",
+      hint: "stylish watch"
+    },
 ];
 
 export default function Home() {
@@ -68,9 +70,7 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
             Our Products
           </h2>
-          <div className="text-center py-16">
-            <p className="text-lg text-muted-foreground">New collection coming soon!</p>
-          </div>
+          <ProductGrid products={productsToSeed} />
         </div>
       </section>
     </div>
