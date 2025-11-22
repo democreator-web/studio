@@ -10,13 +10,11 @@ export const productsToSeed: Product[] = [
     category: 'Watches',
     price: 1200,
     images: [
-      'https://images.unsplash.com/photo-1594576722539-a71978a62b48?w=800',
-      'https://images.unsplash.com/photo-1618260216995-d29a4f4886c3?w=800',
       'https://images.unsplash.com/photo-1614285459349-47a61483c480?w=800',
       'https://images.unsplash.com/photo-1590927011414-29d38c914388?w=800',
       'https://images.unsplash.com/photo-1609598042998-11a575a6c382?w=800'
     ],
-    featured: true,
+    featured: false,
   },
   {
     id: '100102brc',
@@ -29,8 +27,25 @@ export const productsToSeed: Product[] = [
     images: [
       'https://images.unsplash.com/photo-1611183180535-4395637a7267?w=800',
       'https://images.unsplash.com/photo-1611183180479-7d8b58455a4e?w=800',
-      'https://images.unsplash.com/photo-1588806907722-b501a45b1d4a?w=800'
+      'https://images.unsplash.com/photo-1588806907722-b501a45b1d4a?w=800',
+      'https://images.unsplash.com/photo-1631776530917-1a82e75e7a9b?w=800',
+      'https://images.unsplash.com/photo-1593022513476-c56a06a64359?w=800'
     ],
     featured: true,
+  },
+    {
+    id: '100103nkl',
+    name: 'Elegant Pearl Drop Necklace',
+    slug: 'elegant-pearl-drop-necklace',
+    description:
+      'This classic necklace features a luminous pearl suspended from a delicate silver chain. A timeless piece that adds a touch of sophistication and grace to both casual and formal attire. The perfect accessory for any jewelry collection.',
+    category: 'Necklaces',
+    price: 950,
+    images: [
+      'https://images.unsplash.com/photo-1599335616324-1c6d33a9133a?w=800',
+      'https://images.unsplash.com/photo-1588444968576-f84265112521?w=800',
+      'https://images.unsplash.com/photo-1617038220359-cda297a1a995?w=800'
+    ],
+    featured: false,
   },
 ];
