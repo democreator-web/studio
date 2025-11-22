@@ -17,7 +17,7 @@ export default function BraceletsPage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <h1 className="text-3xl md:text-4xl font-headline font-bold mb-8">Bracelets</h1>
-      {isLoading && <p>Loading bracelets...</p>}
+      {isLoading && <p className="text-center">Loading bracelets...</p>}
       {braceletProducts && <ProductGrid products={braceletProducts} />}
     </div>
   );
