@@ -1,67 +1,65 @@
 /**
- * Core Philosophy:
- * This ruleset enforces a "Public Read, Backend-Only Write" model. The primary goal is to
- * make all product data publicly available for any user (authenticated or not) to view,
- * which is essential for an e-commerce storefront. All direct modifications (create, update,
- * delete) from client applications are strictly forbidden to protect data integrity and
- * prevent unauthorized changes. All product management must be handled by a trusted
- * server environment, such as Firebase Functions or a custom admin backend.
+ * # Firestore Security Rules
  *
- * Data Structure:
- * The data is organized into a single top-level collection:
- * - /products/{productId}: Stores all individual product documents.
+ * ## Core Philosophy
+ * This ruleset establishes a "Public Read, Restricted Write" security model.
+ * The primary goal is to make the product catalog publicly viewable by all users,
+ * including anonymous visitors, while preventing any unauthorized modifications.
+ * Currently, all write operations (create, update, delete) are disabled by default
+ * because the data model lacks a clear ownership field to attribute products
+ * to a specific administrator or creator.
  *
- * Key Security Decisions:
- * - Public Read Access: All documents in the `/products` collection are world-readable.
- *   This allows the website or app to display product listings and details to all visitors
- *   without requiring them to sign in.
- * - No Client-Side Writes: To ensure that product information (like price, name, and
- *   images) can only be changed by authorized administrators, all direct write operations
- *   from clients are denied. This is the most secure posture for managing catalogue data.
+ * ## Data Structure
+ * The data is organized into a single, top-level collection:
+ * - /products/{productId}: Contains all public product information.
  *
- * Denormalization for Authorization:
- * This ruleset does not require denormalization for authorization. Since products do not
- * have a concept of user ownership and all writes are disabled, there is no need to copy
- * user data onto product documents for security checks.
+ * ## Key Security Decisions
+ * - Public Read Access: All documents in the `/products` collection are world-readable
+ *   to allow the public-facing website to display the product catalog.
+ * - Writes Disabled by Default: All write operations are explicitly denied (`if false`).
+ *   This is a critical security measure to prevent data tampering until a proper
+ *   admin or ownership system is implemented.
+ * - No User-Specific Data: There are no user-specific collections or documents,
+ *   simplifying the ruleset significantly.
  *
- * Structural Segregation:
- * The ruleset uses a single `/products` collection. As all products share the same public
- * read-only security profile, there is no need to segregate them into different collections
- * (e.g., public vs. private). This simplifies queries and rule logic.
+ * ## Denormalization for Authorization
+ * To enable secure writes in the future, the `Product` documents must be
+ * updated to include a denormalized ownership field, such as `creatorId` or `adminId`.
+ * This will allow the rules to grant write permissions only to the user who created
+ * the product or to a designated administrator, avoiding complex and slow lookups.
+ *
+ * ## Structural Segregation
+ * This principle is not applicable as there is no distinction between private (e.g., draft)
+ * and public product data. All products reside in a single public collection.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper Functions
-    // =================================
-
-    // Collection Rules
-    // =================================
-
     /**
      * @description
-     *   Products are public for reading by anyone, but all modifications are disabled.
-     *   Changes must be made through a trusted backend service (e.g., Firebase Functions).
+     * Manages public access to the product catalog. Anyone can view products,
+     * but all modifications are currently disabled pending schema updates.
      * @path
-     *   /products/{productId}
+     * /products/{productId}
      * @allow
-     *   Anyone, authenticated or not, reading a product: (get) /products/watch123
+     * A non-authenticated user retrieving a product document: (get) /products/bracelet-xyz
      * @deny
-     *   Any user, even authenticated, trying to create a product: (create) /products/new_item with { name: 'New Watch' }
+     * An authenticated user trying to create a new product: (create) /products/new-watch. This is denied because an ownership field is missing in the data model.
      * @principle
-     *   Protects data integrity by disabling all direct client-side writes, enforcing modifications through a secure backend.
+     * Implements a 'Public Read, Restricted Write' model. Writes are disabled until an ownership field (e.g., 'creatorId') is added to the 'Product' entity to securely authorize modifications.
      */
     match /products/{productId} {
-      // Allow anyone to read product data
+      // Allow anyone, including non-authenticated users, to read product data.
       allow get: if true;
       allow list: if true;
 
-      // Deny all client-side writes to protect data integrity.
-      // All product data must be managed from a trusted backend environment.
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      // CRITICAL: Cannot implement owner-only writes. The 'Product' entity is missing an 'ownerId' or 'creatorId' field.
+      // Deny all write operations until the schema is updated to include an ownership field
+      // for authorizing who can create, update, or delete products.
+      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field (e.g., request.resource.data.creatorId == request.auth.uid).
+      allow update: if false; // TODO: Add owner validation (e.g., resource.data.creatorId == request.auth.uid).
+      allow delete: if false; // TODO: Add owner validation (e.g., resource.data.creatorId == request.auth.uid).
     }
   }
 }

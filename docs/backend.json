@@ -4,7 +4,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a product available for sale.",
+      "description": "Represents a product available for sale on Creation Vista.",
       "properties": {
         "id": {
           "type": "string",
@@ -20,8 +20,14 @@
         },
         "imageUrl": {
           "type": "string",
-          "description": "URL of the product's image.",
-          "format": "uri"
+          "description": "URL of the product image."
+        },
+        "additionalImageUrls": {
+          "type": "array",
+          "description": "URLs of additional product images.",
+          "items": {
+            "type": "string"
+          }
         },
         "price": {
           "type": "number",
@@ -30,13 +36,6 @@
         "category": {
           "type": "string",
           "description": "Category of the product (e.g., bracelet, watch, necklace)."
-        },
-        "additionalImages": {
-          "type": "array",
-          "description": "Array of URLs of additional images for the product.",
-          "items": {
-            "type": "string"
-          }
         }
       },
       "required": [
@@ -64,16 +63,16 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores product information. Products are publicly readable. Write access should be restricted to authorized admins via Firebase Authentication and/or Firebase Functions.",
+          "description": "Stores product information for Creation Vista. Each document represents a single product.",
           "params": [
             {
               "name": "productId",
-              "description": "Unique identifier for the product."
+              "description": "The unique identifier for the product."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support an e-commerce website for selling bracelets, watches, and necklaces (Creation Vista). It prioritizes clarity, security, and scalability. The key element is the `products` collection, which stores all product information. This design adheres to the principle of Structural Segregation (B) by maintaining a single collection for all products, which share the same security requirements (publicly accessible for reading). This eliminates the need for complex security rules based on product type or status within the same collection. Because the Product entity does not have a concept of ownership, and given the requirement for all products to be publicly available, there is no need for Authorization Independence via Denormalization (A). All read operations against the `products` collection will be available to all authenticated and unauthenticated users. All write operations will be restricted, and controlled via Firebase Authentication and/or Firebase Functions."
+    "reasoning": "The Firestore data structure is designed to support Creation Vista's product catalog. A single `products` collection stores all product information. This approach simplifies data retrieval and management, which is appropriate, since the application requirements are fairly simple. The structure enables straightforward queries for listing products by category and displaying individual product details.\n\nThis structure inherently supports the QAP principle that 'Rules are not Filters,' as all products are stored in a single, homogenous collection with identical security requirements. There are no custom claims or complex role-based access controls. Thus, the recommended data structure facilitates simple and secure list operations. Authorization Independence is not a major concern in this scenario since access control requirements are not specified."
   }
 }
