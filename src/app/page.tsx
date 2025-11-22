@@ -12,11 +12,6 @@ import Autoplay from "embla-carousel-autoplay"
 
 const carouselImages = [
   {
-    src: "https://images.unsplash.com/photo-1595932583246-8c352a8a3754?w=1200&q=80",
-    alt: "A beautiful bracelet on a wrist.",
-    hint: "elegant bracelet"
-  },
-  {
     src: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80",
     alt: "A stylish watch on a wrist.",
     hint: "stylish watch"
