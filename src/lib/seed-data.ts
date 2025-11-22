@@ -13,6 +13,8 @@ export const productsToSeed: Product[] = [
       'https://images.unsplash.com/photo-1594576722539-a71978a62b48?w=800',
       'https://images.unsplash.com/photo-1618260216995-d29a4f4886c3?w=800',
       'https://images.unsplash.com/photo-1614285459349-47a61483c480?w=800',
+      'https://images.unsplash.com/photo-1590927011414-29d38c914388?w=800',
+      'https://images.unsplash.com/photo-1609598042998-11a575a6c382?w=800'
     ],
     featured: true,
   },
@@ -25,8 +27,10 @@ export const productsToSeed: Product[] = [
     category: 'Bracelets',
     price: 250,
     images: [
-      'https://images.unsplash.com/photo-1611183180535-4395637a7267?w=800'
+      'https://images.unsplash.com/photo-1611183180535-4395637a7267?w=800',
+      'https://images.unsplash.com/photo-1611183180479-7d8b58455a4e?w=800',
+      'https://images.unsplash.com/photo-1588806907722-b501a45b1d4a?w=800'
     ],
-    featured: false,
+    featured: true,
   },
 ];
