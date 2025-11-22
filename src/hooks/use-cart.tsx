@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import type { CartItem, Product } from '@/lib/types';
 import { usePathname, useSearchParams } from 'next/navigation';
 
-const DELIVERY_CHARGE = 150;
+const DELIVERY_CHARGE = 250;
 
 interface CartContextType {
   cartItems: CartItem[];
