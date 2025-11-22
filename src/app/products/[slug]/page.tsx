@@ -3,7 +3,6 @@
 import { useState, use } from 'react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { placeholderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Reviews } from '@/components/products/Reviews';
@@ -36,7 +35,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
     notFound();
   }
 
-  const productImages = product.images.map(id => placeholderImages.find(p => p.id === id)).filter(Boolean);
+  const productImages = product.images || [];
   const selectedImage = productImages[selectedImageIndex];
 
   const handleOrderNow = () => {
@@ -52,20 +51,19 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
           <div className="aspect-square relative w-full rounded-lg overflow-hidden border">
             {selectedImage ? (
               <Image
-                src={selectedImage.imageUrl}
+                src={selectedImage}
                 alt={product.name}
                 fill
                 className="object-cover w-full h-full"
                 sizes="(max-width: 768px) 100vw, 50vw"
-                data-ai-hint={selectedImage.imageHint}
               />
             ) : <div className="bg-muted w-full h-full" />}
           </div>
           {productImages.length > 1 && (
             <div className="grid grid-cols-5 gap-2">
               {productImages.map((img, index) => (
-                img && <button
-                  key={img.id}
+                <button
+                  key={index}
                   onClick={() => setSelectedImageIndex(index)}
                   className={cn(
                     "aspect-square relative rounded-md overflow-hidden border-2 transition",
@@ -73,11 +71,10 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                   )}
                 >
                   <Image
-                    src={img.imageUrl}
+                    src={img}
                     alt={`${product.name} thumbnail ${index + 1}`}
                     fill
                     className="object-cover w-full h-full"
-                    data-ai-hint={img.imageHint}
                   />
                 </button>
               ))}

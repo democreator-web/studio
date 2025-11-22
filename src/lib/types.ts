@@ -1,4 +1,3 @@
-import { type placeholderImages } from "./placeholder-images";
 
 export type Product = {
   id: string;
@@ -7,7 +6,7 @@ export type Product = {
   description: string;
   category: 'Bracelets' | 'Watches' | 'Necklaces';
   price: number;
-  images: (typeof placeholderImages)[number]['id'][];
+  images: string[];
   featured: boolean;
 };
 

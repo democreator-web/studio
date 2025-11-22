@@ -12,7 +12,6 @@ import {
   SheetClose,
 } from '@/components/ui/sheet';
 import { useCart } from '@/hooks/use-cart';
-import { placeholderImages } from '@/lib/placeholder-images';
 import { ScrollArea } from '../ui/scroll-area';
 
 export function CartSheet() {
@@ -40,11 +39,11 @@ export function CartSheet() {
           <ScrollArea className="flex-1 -mx-6 px-6">
             <div className="divide-y divide-border">
               {cartItems.map(({ product, quantity }) => {
-                const image = placeholderImages.find(p => p.id === product.images[0]);
+                const imageUrl = product.images && product.images.length > 0 ? product.images[0] : '/placeholder.svg';
                 return (
                   <div key={product.id} className="flex items-center gap-4 py-4">
                     <div className="relative h-20 w-20 rounded-md overflow-hidden">
-                       {image && <Image src={image.imageUrl} alt={product.name} fill className="object-cover" data-ai-hint={image.imageHint} />}
+                       {imageUrl && <Image src={imageUrl} alt={product.name} fill className="object-cover" />}
                     </div>
                     <div className="flex-1">
                       <Link href={`/products/${product.slug}`} className="font-medium hover:underline">{product.name}</Link>
