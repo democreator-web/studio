@@ -11,12 +11,11 @@ import { useState, useEffect } from 'react';
 
 export default function Home() {
   const heroImage = placeholderImages.find(p => p.id === 'hero');
-  const [featuredProducts, setFeaturedProducts] = useState<Product[] | null>(null);
+  const [allProducts, setAllProducts] = useState<Product[] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const featured = productsToSeed.filter(p => p.featured);
-    setFeaturedProducts(featured);
+    setAllProducts(productsToSeed);
     setIsLoading(false);
   }, []);
 
@@ -43,18 +42,18 @@ export default function Home() {
             Discover our exclusive collection of handcrafted jewelry.
           </p>
           <Button asChild size="lg" className="mt-8 font-bold">
-            <Link href="/#featured">Shop Now</Link>
+            <Link href="/#products">Shop Now</Link>
           </Button>
         </div>
       </section>
 
-      <section id="featured" className="py-16 md:py-24">
+      <section id="products" className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
-            Featured Products
+            All Products
           </h2>
-          {isLoading && <p className="text-center">Loading featured products...</p>}
-          {featuredProducts && <ProductGrid products={featuredProducts} />}
+          {isLoading && <p className="text-center">Loading products...</p>}
+          {allProducts && <ProductGrid products={allProducts} />}
         </div>
       </section>
     </div>
