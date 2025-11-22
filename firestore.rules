@@ -1,113 +1,67 @@
 /**
- * Core Philosophy: This ruleset establishes a security model for an e-commerce platform.
- * It provides public read access to products and their reviews, while restricting write
- * operations to authenticated and authorized users. User profiles are strictly private,
- * ensuring that a user can only access their own data.
+ * Core Philosophy:
+ * This ruleset enforces a "Public Read, Backend-Only Write" model. The primary goal is to
+ * make all product data publicly available for any user (authenticated or not) to view,
+ * which is essential for an e-commerce storefront. All direct modifications (create, update,
+ * delete) from client applications are strictly forbidden to protect data integrity and
+ * prevent unauthorized changes. All product management must be handled by a trusted
+ * server environment, such as Firebase Functions or a custom admin backend.
  *
  * Data Structure:
- * - /products/{productId}: A top-level collection containing all publicly visible products.
- * - /products/{productId}/reviews/{reviewId}: A subcollection for reviews, nested under
- *   the corresponding product.
- * - /users/{userId}: A top-level collection where each document represents a user's
- *   private profile, secured by their unique user ID.
+ * The data is organized into a single top-level collection:
+ * - /products/{productId}: Stores all individual product documents.
  *
  * Key Security Decisions:
- * - Product Management: Product data is public and readable by anyone. However, write
- *   permissions (create, update, delete) are currently disabled pending the implementation
- *   of an admin role system. This is a secure default to prevent unauthorized modification.
- * - Review Ownership: Any authenticated user can create a review. Reviews can only be
- *   modified or deleted by the original author, which is enforced by a `userId` field
- *   denormalized onto each review document.
- * - User Privacy: The `/users` collection is locked down. Users can only access their own
- *   document, and listing all users is explicitly forbidden to protect user privacy.
- * - No Account Deletion via API: Users are not permitted to delete their own `/users/{userId}`
- *   document. This action should be handled by a secure backend process (e.g., Cloud Function)
- *   to ensure proper data cleanup and prevent orphaned records.
+ * - Public Read Access: All documents in the `/products` collection are world-readable.
+ *   This allows the website or app to display product listings and details to all visitors
+ *   without requiring them to sign in.
+ * - No Client-Side Writes: To ensure that product information (like price, name, and
+ *   images) can only be changed by authorized administrators, all direct write operations
+ *   from clients are denied. This is the most secure posture for managing catalogue data.
  *
  * Denormalization for Authorization:
- * To ensure fast and secure authorization, the `/reviews` subcollection denormalizes the author's
- * ID directly onto the review document (`userId`). This allows security rules to verify
- * ownership for update and delete operations without performing costly lookups on other collections.
+ * This ruleset does not require denormalization for authorization. Since products do not
+ * have a concept of user ownership and all writes are disabled, there is no need to copy
+ * user data onto product documents for security checks.
  *
  * Structural Segregation:
- * This ruleset does not require structural segregation as all products and reviews are
- * intended for public visibility from the moment of creation. There is no concept of
- * "draft" vs. "published" content that would necessitate separate collections.
+ * The ruleset uses a single `/products` collection. As all products share the same public
+ * read-only security profile, there is no need to segregate them into different collections
+ * (e.g., public vs. private). This simplifies queries and rule logic.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ------------------------------------------------------------------------
     // Helper Functions
-    // ------------------------------------------------------------------------
+    // =================================
+
+    // Collection Rules
+    // =================================
 
     /**
-     * Returns true if the user is authenticated.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * Returns true if the authenticated user's UID matches the provided userId.
-     * This is the core function for validating document ownership.
-     */
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
-
-    /**
-     * @description Rules for user profile documents.
-     * @path /users/{userId}
-     * @allow A user (uid: 'user123') creating their own user document at `/users/user123`. (create)
-     * @deny An anonymous user trying to read a user document at `/users/user123`. (get)
-     * @deny A user (uid: 'user456') trying to update another user's document at `/users/user123`. (update)
-     * @principle Restricts access to a user's own data tree and prevents user enumeration.
-     */
-    match /users/{userId} {
-      allow get: if isOwner(userId);
-      allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isOwner(userId) && resource != null && request.resource.data.id == resource.data.id;
-      allow delete: if false;
-    }
-
-    /**
-     * @description Rules for the public product catalog.
-     * @path /products/{productId}
-     * @allow Any user, signed-in or not, reading a product at `/products/bracelet-abc`. (get, list)
-     * @deny Any user attempting to create a new product document. (create)
-     * @deny Any user attempting to modify an existing product's price. (update)
-     * @principle Allows public read access for catalogs but locks down all write operations until a secure admin role is defined.
+     * @description
+     *   Products are public for reading by anyone, but all modifications are disabled.
+     *   Changes must be made through a trusted backend service (e.g., Firebase Functions).
+     * @path
+     *   /products/{productId}
+     * @allow
+     *   Anyone, authenticated or not, reading a product: (get) /products/watch123
+     * @deny
+     *   Any user, even authenticated, trying to create a product: (create) /products/new_item with { name: 'New Watch' }
+     * @principle
+     *   Protects data integrity by disabling all direct client-side writes, enforcing modifications through a secure backend.
      */
     match /products/{productId} {
+      // Allow anyone to read product data
       allow get: if true;
       allow list: if true;
-      
-      // CRITICAL: Cannot implement admin-only writes without an admin role system.
-      // The `Product` entity is missing a field to identify an owner or admin.
-      // All writes are disabled as a secure default.
-      allow create: if false; // TODO: Implement admin role validation.
-      allow update: if false; // TODO: Implement admin role validation.
-      allow delete: if false; // TODO: Implement admin role validation.
 
-      /**
-       * @description Rules for product reviews.
-       * @path /products/{productId}/reviews/{reviewId}
-       * @allow A signed-in user (uid: 'user123') creating a review with their own userId in the document data. (create)
-       * @deny A signed-in user (uid: 'user123') trying to delete a review written by 'user456'. (delete)
-       * @deny A signed-in user trying to create a review and assign it to another user. (create)
-       * @principle Enforces public read access but restricts writes to the document owner, using a denormalized 'userId' field for authorization.
-       */
-      match /reviews/{reviewId} {
-        allow get: if true;
-        allow list: if true;
-        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid && request.resource.data.productId == productId;
-        allow update: if resource != null && isOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId && request.resource.data.productId == resource.data.productId;
-        allow delete: if resource != null && isOwner(resource.data.userId);
-      }
+      // Deny all client-side writes to protect data integrity.
+      // All product data must be managed from a trusted backend environment.
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }

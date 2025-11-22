@@ -4,7 +4,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a product available for sale on Creation Vista.",
+      "description": "Represents a product available for sale.",
       "properties": {
         "id": {
           "type": "string",
@@ -20,7 +20,7 @@
         },
         "imageUrl": {
           "type": "string",
-          "description": "URL of the product image.",
+          "description": "URL of the product's image.",
           "format": "uri"
         },
         "price": {
@@ -30,6 +30,13 @@
         "category": {
           "type": "string",
           "description": "Category of the product (e.g., bracelet, watch, necklace)."
+        },
+        "additionalImages": {
+          "type": "array",
+          "description": "Array of URLs of additional images for the product.",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -39,73 +46,6 @@
         "imageUrl",
         "price",
         "category"
-      ]
-    },
-    "Review": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Review",
-      "type": "object",
-      "description": "Represents a review for a product.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the review."
-        },
-        "productId": {
-          "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N Review)"
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Review).  Represents the user who wrote the review."
-        },
-        "rating": {
-          "type": "number",
-          "description": "Rating given by the user (e.g., 1 to 5 stars)."
-        },
-        "comment": {
-          "type": "string",
-          "description": "Textual comment provided in the review."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "Timestamp of when the review was created.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "productId",
-        "userId",
-        "rating",
-        "comment",
-        "timestamp"
-      ]
-    },
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user of the Creation Vista website.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user."
-        },
-        "username": {
-          "type": "string",
-          "description": "Username of the user."
-        },
-        "email": {
-          "type": "string",
-          "description": "Email address of the user.",
-          "format": "email"
-        }
-      },
-      "required": [
-        "id",
-        "username",
-        "email"
       ]
     }
   },
@@ -118,52 +58,22 @@
   "firestore": {
     "structure": [
       {
-        "path": "/products",
+        "path": "/products/{productId}",
         "definition": {
           "entityName": "Product",
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores all product information.  Write access should be restricted to admin users."
-        }
-      },
-      {
-        "path": "/products/{productId}/reviews/{reviewId}",
-        "definition": {
-          "entityName": "Review",
-          "schema": {
-            "$ref": "#/backend/entities/Review"
-          },
-          "description": "Stores reviews for each product. Includes 'userId' for authorization independence.",
+          "description": "Stores product information. Products are publicly readable. Write access should be restricted to authorized admins via Firebase Authentication and/or Firebase Functions.",
           "params": [
             {
               "name": "productId",
-              "description": "The ID of the product being reviewed."
-            },
-            {
-              "name": "reviewId",
-              "description": "The ID of the review."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profile information.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The ID of the user."
+              "description": "Unique identifier for the product."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support an e-commerce website for selling bracelets, watches, and necklaces, complete with product details, reviews, and a direct WhatsApp contact option. The design prioritizes authorization independence, clarity, and security. The key entities are Products, Reviews, and Users.\n\n*   `/products`: This collection stores all product documents. There is no differentiation made within this collection for public versus private products, given all products are intended for public display. This collection is secured to allow read access to all users, while write access is restricted to authorized admin users (authorization details to be defined via Firebase Authentication and potentially a separate roles collection if needed).\n*   `/products/{productId}/reviews`: This subcollection stores reviews for each product. The `productId` is part of the path, creating a clear hierarchical relationship between products and reviews. The `userId` is stored in each review, this enable straightforward security rules to control who can create and modify reviews.  QAPs are supported as listing reviews is directly associated with a product, enabling filtering by product ID.\n*   `/users/{userId}`: Stores user profiles.  It uses path-based ownership for user data, providing a simple security model where only the authenticated user can access their own data.\n\nAuthorization Independence is achieved by denormalizing the necessary authorization information within the review documents. The `userId` in the `/products/{productId}/reviews/{reviewId}` subcollection ensures that security rules can validate the user's identity without needing to perform expensive `get()` operations to retrieve user details from a parent document. This structure also facilitates secure `list` operations (QAPs) by allowing efficient filtering of reviews based on `productId`."
+    "reasoning": "The Firestore structure is designed to support an e-commerce website for selling bracelets, watches, and necklaces (Creation Vista). It prioritizes clarity, security, and scalability. The key element is the `products` collection, which stores all product information. This design adheres to the principle of Structural Segregation (B) by maintaining a single collection for all products, which share the same security requirements (publicly accessible for reading). This eliminates the need for complex security rules based on product type or status within the same collection. Because the Product entity does not have a concept of ownership, and given the requirement for all products to be publicly available, there is no need for Authorization Independence via Denormalization (A). All read operations against the `products` collection will be available to all authenticated and unauthenticated users. All write operations will be restricted, and controlled via Firebase Authentication and/or Firebase Functions."
   }
 }
