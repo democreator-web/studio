@@ -19,8 +19,13 @@ export default function WatchesPage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <h1 className="text-3xl md:text-4xl font-headline font-bold mb-8">Watches</h1>
-      {isLoading && <p className="text-center">Loading watches...</p>}
-      {watchProducts && <ProductGrid products={watchProducts} />}
+      {isLoading ? (
+        <p className="text-center">Loading watches...</p>
+      ) : watchProducts ? (
+        <ProductGrid products={watchProducts} />
+      ) : (
+        <p className="text-center">No watches found.</p>
+      )}
     </div>
   );
 }

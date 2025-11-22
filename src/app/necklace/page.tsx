@@ -18,8 +18,13 @@ export default function NecklacePage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <h1 className="text-3xl md:text-4xl font-headline font-bold mb-8">Necklaces</h1>
-      {isLoading && <p className="text-center">Loading necklaces...</p>}
-      {necklaceProducts && <ProductGrid products={necklaceProducts} />}
+      {isLoading ? (
+        <p className="text-center">Loading necklaces...</p>
+      ) : necklaceProducts ? (
+        <ProductGrid products={necklaceProducts} />
+      ) : (
+        <p className="text-center">No necklaces found.</p>
+      )}
     </div>
   );
 }

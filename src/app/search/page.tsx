@@ -43,13 +43,10 @@ export default function SearchPage() {
         )}
       </div>
 
-      {isLoading && <p className="text-center">Loading products...</p>}
-      {query ? (
-        filteredProducts.length > 0 ? (
-          <ProductGrid products={filteredProducts} />
-        ) : (
-          <p className="text-center text-muted-foreground">No products found for your search.</p>
-        )
+      {isLoading ? (
+        <p className="text-center">Loading products...</p>
+      ) : query ? (
+        <ProductGrid products={filteredProducts} />
       ) : null}
     </div>
   );
