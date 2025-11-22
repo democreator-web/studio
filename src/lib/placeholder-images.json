@@ -15,6 +15,14 @@
       "imageHint": "beaded watch",
       "width": 1024,
       "height": 1024
+    },
+    {
+      "id": "watch-red-beaded-2",
+      "description": "A stylish watch with a red bracelet-style strap, shown on a wrist.",
+      "imageUrl": "https://i.ibb.co/wMmFw32/Screenshot-2024-07-22-162002.png",
+      "imageHint": "bracelet watch",
+      "width": 477,
+      "height": 483
     }
   ]
 }

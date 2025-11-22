@@ -8,7 +8,7 @@ const products: Product[] = [
     description: "Add a touch of elegance to your wrist with this beautiful bracelet watch. It features a delicate gold-tone case and a unique strap made of vibrant red and contrasting black beads. Perfect for adding a pop of color and sophistication to any outfit, this piece is both a functional timepiece and a stylish accessory.",
     category: 'Watches',
     price: 1200,
-    images: ["watch-red-beaded-1"],
+    images: ["watch-red-beaded-1", "watch-red-beaded-2"],
     featured: true
   }
 ];
