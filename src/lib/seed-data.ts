@@ -18,7 +18,7 @@ export const productsToSeed: Product[] = [
     id: '100201brc',
     name: 'White Beads Bracelet with Butterfly Charm',
     slug: 'white-beads-butterfly-bracelet',
-    description: 'A beautiful white beads bracelet with a butterfly charm and golden color chain.<br/><a href="https://ibb.co/1Y3mjt2g" target="_blank" rel="noopener noreferrer">view this product here</a>',
+    description: 'A beautiful white beads bracelet with a butterfly charm and golden color chain.<br/><a href="https://ibb.co/1Y3mjt2g" target="_blank" rel="noopener noreferrer">watch this product here</a>',
     category: 'Bracelets',
     price: 200,
     images: [
