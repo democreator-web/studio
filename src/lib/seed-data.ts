@@ -7,7 +7,7 @@ export const productsToSeed: Product[] = [
     name: 'Red & Black Beaded Bracelet Watch',
     slug: 'red-black-beaded-bracelet-watch',
     description:
-      'Add a touch of elegance to your wrist with this beautiful bracelet watch. It features a delicate gold-tone case and a unique strap made of vibrant red and contrasting black beads. Perfect for adding a pop of color and sophistication to any outfit, this piece is both a functional timepiece and a stylish accessory.',
+      'Add a touch of elegance to your wrist with this beautiful bracelet watch. It features a delicate gold-tone case and a unique strap made of vibrant red and contrasting black beads. Perfect for adding a pop of color and sophistication to any outfit, this piece is both a functional timepiece and a stylish accessory. <br/> <a href="https://ibb.co/WvVYB1jV" target="_blank" rel="noopener noreferrer" style="color: blue; text-decoration: underline;">view here this watch</a>',
     category: 'Watches',
     price: 1200,
     images: [
@@ -26,7 +26,9 @@ export const productsToSeed: Product[] = [
     category: 'Bracelets',
     price: 150,
     images: [
-      'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800'
+      'https://images.unsplash.com/photo-1611652022417-a551155e9c1e?w=800',
+      'https://images.unsplash.com/photo-1581059994998-6031b2c45e58?w=800',
+      'https://images.unsplash.com/photo-1618245424849-5d2aa31464c8?w=800'
     ],
     featured: true,
   },

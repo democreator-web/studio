@@ -74,9 +74,10 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
           <p className="text-sm text-muted-foreground mt-2">Code: {product.id}</p>
           <p className="text-3xl font-bold text-primary mt-4">PKR {product.price.toLocaleString()}</p>
           
-          <div className="mt-6 prose prose-lg max-w-none text-foreground/80">
-            <p>{product.description}</p>
-          </div>
+          <div
+            className="mt-6 prose prose-lg max-w-none text-foreground/80"
+            dangerouslySetInnerHTML={{ __html: product.description }}
+          />
 
           <div className="mt-8">
             <Button size="lg" className="w-full sm:w-auto" onClick={handleOrderNow}>
