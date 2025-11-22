@@ -1,20 +1,19 @@
 'use client';
 
 import { ProductGrid } from '@/components/products/ProductGrid';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import type { Product } from '@/lib/types';
-import { collection, query, where } from 'firebase/firestore';
+import { productsToSeed } from '@/lib/seed-data';
+import { useState, useEffect } from 'react';
 
 export default function NecklacePage() {
-  const firestore = useFirestore();
-  const necklacesQuery = useMemoFirebase(
-    () =>
-      firestore
-        ? query(collection(firestore, 'products'), where('category', '==', 'Necklaces'))
-        : null,
-    [firestore]
-  );
-  const { data: necklaceProducts, isLoading } = useCollection<Product>(necklacesQuery);
+    const [necklaceProducts, setNecklaceProducts] = useState<Product[] | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const necklaces = productsToSeed.filter(p => p.category === 'Necklaces');
+        setNecklaceProducts(necklaces);
+        setIsLoading(false);
+    }, []);
 
   return (
     <div className="container mx-auto px-4 py-12">

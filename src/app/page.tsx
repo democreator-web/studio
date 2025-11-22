@@ -5,22 +5,20 @@ import { Button } from '@/components/ui/button';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { placeholderImages } from '@/lib/placeholder-images';
 import type { Product } from '@/lib/types';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, query, where } from 'firebase/firestore';
+import { productsToSeed } from '@/lib/seed-data';
+import { useState, useEffect } from 'react';
+
 
 export default function Home() {
   const heroImage = placeholderImages.find(p => p.id === 'hero');
-  const firestore = useFirestore();
-  
-  const featuredProductsQuery = useMemoFirebase(
-    () => 
-      firestore 
-        ? query(collection(firestore, 'products'), where('featured', '==', true)) 
-        : null,
-    [firestore]
-  );
-  
-  const { data: featuredProducts, isLoading } = useCollection<Product>(featuredProductsQuery);
+  const [featuredProducts, setFeaturedProducts] = useState<Product[] | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const featured = productsToSeed.filter(p => p.featured);
+    setFeaturedProducts(featured);
+    setIsLoading(false);
+  }, []);
 
 
   return (

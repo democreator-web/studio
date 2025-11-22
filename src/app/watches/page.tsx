@@ -1,20 +1,20 @@
 'use client';
 
 import { ProductGrid } from '@/components/products/ProductGrid';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import type { Product } from '@/lib/types';
-import { collection, query, where } from 'firebase/firestore';
+import { productsToSeed } from '@/lib/seed-data';
+import { useState, useEffect } from 'react';
 
 export default function WatchesPage() {
-  const firestore = useFirestore();
-  const watchesQuery = useMemoFirebase(
-    () =>
-      firestore
-        ? query(collection(firestore, 'products'), where('category', '==', 'Watches'))
-        : null,
-    [firestore]
-  );
-  const { data: watchProducts, isLoading } = useCollection<Product>(watchesQuery);
+  const [watchProducts, setWatchProducts] = useState<Product[] | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const watches = productsToSeed.filter(p => p.category === 'Watches');
+    setWatchProducts(watches);
+    setIsLoading(false);
+  }, []);
+
 
   return (
     <div className="container mx-auto px-4 py-12">

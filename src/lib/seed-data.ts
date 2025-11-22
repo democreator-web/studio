@@ -11,7 +11,7 @@ export const productsToSeed: Product[] = [
     price: 1200,
     images: [
       'https://storage.googleapis.com/aai-web-samples/watch-red-beaded-bracelet.png',
-      'https://i.ibb.co/BFNnDT3/image.png'
+      'https://i.ibb.co/wMmFw32/Screenshot-2024-07-22-162002.png'
     ],
     featured: true,
   },

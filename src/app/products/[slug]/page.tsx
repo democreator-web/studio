@@ -6,31 +6,17 @@ import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Reviews } from '@/components/products/Reviews';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import type { Product } from '@/lib/types';
-import { collection, query, where, limit } from 'firebase/firestore';
+import { productsToSeed } from '@/lib/seed-data';
 
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
-  const firestore = useFirestore();
-
-  const productQuery = useMemoFirebase(
-    () =>
-      firestore
-        ? query(collection(firestore, 'products'), where('slug', '==', slug), limit(1))
-        : null,
-    [firestore, slug]
-  );
-
-  const { data: products, isLoading } = useCollection<Product>(productQuery);
-  const product = products?.[0];
+  
+  // Using local data instead of Firebase
+  const product = productsToSeed.find(p => p.slug === slug);
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
-  if (isLoading) {
-    return <div className="container mx-auto px-4 py-12">Loading product...</div>;
-  }
-  
   if (!product) {
     notFound();
   }

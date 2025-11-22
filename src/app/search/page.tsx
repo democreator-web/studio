@@ -1,24 +1,32 @@
 'use client';
 import { ProductGrid } from '@/components/products/ProductGrid';
-import { useCollection, useFirestore } from '@/firebase';
 import type { Product } from '@/lib/types';
-import { collection } from 'firebase/firestore';
+import { productsToSeed } from '@/lib/seed-data';
 import { useSearchParams } from 'next/navigation';
+import { useState, useEffect } from 'react';
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
   const query = searchParams.get('query') || '';
-  const firestore = useFirestore();
-  const productsCollection = useCollection<Product>(
-    firestore ? collection(firestore, 'products') : null
-  );
+  
+  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const filteredProducts = productsCollection.data?.filter(product =>
-    product.name.toLowerCase().includes(query.toLowerCase()) ||
-    product.description.toLowerCase().includes(query.toLowerCase()) ||
-    product.category.toLowerCase().includes(query.toLowerCase()) ||
-    product.id.toLowerCase().includes(query.toLowerCase())
-  );
+  useEffect(() => {
+    setIsLoading(true);
+    if (query) {
+      const results = productsToSeed.filter(product =>
+        product.name.toLowerCase().includes(query.toLowerCase()) ||
+        product.description.toLowerCase().includes(query.toLowerCase()) ||
+        product.category.toLowerCase().includes(query.toLowerCase()) ||
+        product.id.toLowerCase().includes(query.toLowerCase())
+      );
+      setFilteredProducts(results);
+    } else {
+      setFilteredProducts([]);
+    }
+    setIsLoading(false);
+  }, [query]);
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -35,8 +43,8 @@ export default function SearchPage() {
         )}
       </div>
 
-      {productsCollection.isLoading && <p>Loading products...</p>}
-      {query && filteredProducts && <ProductGrid products={filteredProducts} />}
+      {isLoading && <p>Loading products...</p>}
+      {query && <ProductGrid products={filteredProducts} />}
     </div>
   );
 }
