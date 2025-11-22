@@ -35,4 +35,16 @@ export const productsToSeed: Product[] = [
     ],
     featured: true,
   },
+  {
+    id: '100202brc',
+    name: 'White Beads Bracelet with Teddy Bear Charm',
+    slug: 'white-beads-bracelet-with-teddy-bear-charm',
+    description: "A charming and playful accessory, this bracelet features beautiful white beads and an adorable teddy bear charm. It's a perfect gift or a lovely treat for yourself. Lightweight and easy to wear.",
+    category: 'Bracelets',
+    price: 150,
+    images: [
+      'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800'
+    ],
+    featured: true,
+  },
 ];
