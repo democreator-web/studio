@@ -1,13 +1,27 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { getFeaturedProducts } from '@/lib/products';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { useCollection, useFirestore } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
+import type { Product } from '@/lib/types';
+import { useMemoFirebase } from '@/firebase/provider';
 
 export default function Home() {
-  const featuredProducts = getFeaturedProducts();
   const heroImage = placeholderImages.find(p => p.id === 'hero');
+  const firestore = useFirestore();
+
+  const featuredQuery = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'products'), where('featured', '==', true))
+        : null,
+    [firestore]
+  );
+
+  const { data: featuredProducts, isLoading } = useCollection<Product>(featuredQuery);
 
   return (
     <div className="flex flex-col">
@@ -41,7 +55,8 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
             Featured Products
           </h2>
-          <ProductGrid products={featuredProducts} />
+          {isLoading && <p className="text-center">Loading featured products...</p>}
+          {featuredProducts && <ProductGrid products={featuredProducts} />}
         </div>
       </section>
     </div>
