@@ -12,6 +12,8 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import React, { useState } from 'react';
+import { CartIcon } from '../cart/CartIcon';
+import { useCart } from '@/hooks/use-cart';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -20,6 +22,17 @@ const navLinks = [
   { href: '/necklace', label: 'Necklace' },
 ];
 
+export function OfferBanner() {
+  const { setOfferActive } = useCart();
+  return (
+    <div className="bg-primary text-primary-foreground text-center p-2 text-sm">
+      <Link href="/#products" onClick={() => setOfferActive(true)} className="hover:underline">
+        Buy 2 or more products &amp; pay delivery for one!
+      </Link>
+    </div>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,13 +40,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 gap-4">
-        <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            className="text-xl font-bold font-headline text-primary hidden sm:block"
-          >
-            Creation Vista
-          </Link>
+        <div className="flex items-center gap-1 md:gap-6">
           <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
@@ -78,14 +85,14 @@ export function Header() {
               </div>
             </SheetContent>
           </Sheet>
+           <Link
+            href="/"
+            className="text-xl font-bold font-headline text-primary sm:block"
+          >
+            Creation Vista
+          </Link>
         </div>
 
-        <div className="flex-1 flex justify-center px-4">
-           <div className="w-full max-w-md">
-             <SearchForm />
-           </div>
-        </div>
-        
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
             {navLinks.map(({ href, label }) => (
               <Link
@@ -98,8 +105,18 @@ export function Header() {
                 {label}
               </Link>
             ))}
-          </nav>
+        </nav>
+        
+        <div className="flex-1 flex justify-end items-center gap-2">
+           <div className="w-full max-w-xs hidden sm:block">
+             <SearchForm />
+           </div>
+           <CartIcon />
+        </div>
       </div>
+       <div className="sm:hidden p-2 border-t">
+          <SearchForm />
+        </div>
     </header>
   );
 }

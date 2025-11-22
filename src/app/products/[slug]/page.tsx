@@ -8,11 +8,15 @@ import { cn } from '@/lib/utils';
 import { Reviews } from '@/components/products/Reviews';
 import type { Product } from '@/lib/types';
 import { productsToSeed } from '@/lib/seed-data';
+import { useCart } from '@/hooks/use-cart';
+import { useToast } from '@/hooks/use-toast';
+import { Plus } from 'lucide-react';
 
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
+  const { addToCart } = useCart();
+  const { toast } = useToast();
   
-  // Using local data instead of Firebase
   const product = productsToSeed.find(p => p.slug === slug);
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -21,14 +25,16 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
     notFound();
   }
 
+  const handleAddToCart = () => {
+    addToCart(product);
+    toast({
+      title: "Added to cart!",
+      description: `${product.name} has been added to your shopping cart.`,
+    });
+  };
+
   const productImages = product.images || [];
   const selectedImage = productImages[selectedImageIndex];
-
-  const handleOrderNow = () => {
-    const message = `Hello, I'm interested in ordering the following product:\n\nTitle: ${product.name}\nCode: ${product.id}\nPrice: PKR ${product.price.toLocaleString()}`;
-    const whatsappUrl = `https://wa.me/923467693437?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
-  };
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -80,8 +86,8 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
           />
 
           <div className="mt-8">
-            <Button size="lg" className="w-full sm:w-auto" onClick={handleOrderNow}>
-              Order Now via WhatsApp
+            <Button size="lg" className="w-full sm:w-auto" onClick={handleAddToCart}>
+              <Plus className="mr-2 h-4 w-4" /> Add to Cart
             </Button>
           </div>
         </div>

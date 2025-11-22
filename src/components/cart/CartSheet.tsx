@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Minus, Plus, Trash2, X } from 'lucide-react';
+import { Minus, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   SheetContent,
@@ -13,14 +13,38 @@ import {
 } from '@/components/ui/sheet';
 import { useCart } from '@/hooks/use-cart';
 import { ScrollArea } from '../ui/scroll-area';
+import { useToast } from '@/hooks/use-toast';
 
 export function CartSheet() {
-  const { cartItems, updateQuantity, removeFromCart, totalPrice, clearCart } = useCart();
+  const { cartItems, updateQuantity, removeFromCart, totalPrice, clearCart, cartCount, isOfferActive } = useCart();
+  const { toast } = useToast();
+
+  const handleCheckout = () => {
+    if (isOfferActive && cartCount < 2) {
+      toast({
+        variant: "destructive",
+        title: "Offer requires 2 items",
+        description: "You need to add at least 2 products to your cart to avail this offer.",
+      });
+      return;
+    }
+
+    const productsList = cartItems.map(item => 
+      `- ${item.product.name} (Code: ${item.product.id}) x ${item.quantity}`
+    ).join('\n');
+
+    const message = `Hello, I'm interested in ordering the following products:\n\n${productsList}\n\nTotal Price: PKR ${totalPrice.toLocaleString()}`;
+    const whatsappUrl = `https://wa.me/923467693437?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
 
   return (
     <SheetContent className="flex flex-col w-full sm:max-w-md">
       <SheetHeader className="pr-10">
         <SheetTitle>Shopping Cart</SheetTitle>
+        {isOfferActive && (
+          <p className="text-sm text-primary font-medium">"Buy 2, get 1 delivery fee" offer is active!</p>
+        )}
       </SheetHeader>
       
       {cartItems.length === 0 ? (
@@ -47,7 +71,7 @@ export function CartSheet() {
                     </div>
                     <div className="flex-1">
                       <Link href={`/products/${product.slug}`} className="font-medium hover:underline">{product.name}</Link>
-                      <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
+                      <p className="text-sm text-muted-foreground">PKR {product.price.toLocaleString()}</p>
                       <div className="flex items-center gap-2 mt-2">
                         <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => updateQuantity(product.id, quantity - 1)}>
                           <Minus className="h-3 w-3" />
@@ -70,9 +94,11 @@ export function CartSheet() {
             <div className="w-full space-y-4">
                 <div className="flex justify-between font-semibold text-lg">
                     <span>Total</span>
-                    <span>${totalPrice.toFixed(2)}</span>
+                    <span>PKR {totalPrice.toLocaleString()}</span>
                 </div>
-                <Button className="w-full" size="lg">Proceed to Checkout</Button>
+                <Button className="w-full" size="lg" onClick={handleCheckout}>
+                   Proceed to Checkout via WhatsApp
+                </Button>
                 <Button variant="outline" className="w-full" onClick={clearCart}>Clear Cart</Button>
             </div>
           </SheetFooter>
